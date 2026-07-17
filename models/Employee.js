@@ -13,6 +13,15 @@ const employeeSchema = new mongoose.Schema(
     department: {
       type: String,
       required: true
+    },
+    status: {
+      type: String,
+      enum: ["Active", "Remote", "On Leave"],
+      default: "Active"
+    },
+    joinDate: {
+      type: Date,
+      default: Date.now
     }
   },
   {
